@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto de Intervenção - ODS 12</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fdfdfd;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .slide-container {
+    width: 80%;
+    max-width: 900px;
+    min-width: 300px;
+    border: 1px solid #ccc;
+    padding: 40px;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    text-align: left;
+    position: relative;
+  }
+
+  h1, h2 {
+    color: #2E8B57;
+  }
+
+  p {
+    line-height: 1.6;
+    white-space: pre-line; /* Permite respeitar quebras de linha */
+  }
+
+  .buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #2E8B57;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-container" id="slideContainer">
+  <h1 id="slideTitle">Título do Slide</h1>
+  <p id="slideContent">Conteúdo do slide.</p>
+  <div class="buttons">
+    <button id="prevBtn">Anterior</button>
+    <button id="nextBtn">Próximo</button>
+  </div>
+</div>
+
+<script>
+const slides = [
+  {
+    title: "Educação Ambiental e Gestão Comunitária de Resíduos",
+    content: "ODS 12 – Consumo e Produção Responsáveis"
+  },
+  {
+    title: "Introdução",
+    content: "Comunidade:\n- 50 famílias, crianças, adultos e idosos\n\nPontos fortes:\n- União e interesse em melhorar o ambiente\n\nOportunidades:\n- Espaços comunitários e cooperativa local\n\nDesafios:\n- Descarte inadequado de resíduos\n- Falta de informação\n- Baixa participação"
+  },
+  {
+    title: "Problema de Partida",
+    content: "Problemas:\n- Descarte incorreto de resíduos sólidos\n\nCausas:\n- Falta de conscientização\n- Poucos ecopontos\n- Baixa participação comunitária\n\nConsequências:\n- Mau cheiro\n- Acúmulo de lixo\n- Proliferação de vetores\n- Impacto à saúde pública"
+  },
+  {
+    title: "Iniciativas Existentes",
+    content: "Iniciativas:\n- Cooperativas de reciclagem\n- Campanhas municipais\n\nBoas práticas:\n- Envolvimento comunitário\n- Educação ambiental\n\nMás práticas:\n- Pouca abrangência\n- Falta de acompanhamento"
+  },
+  {
+    title: "Questões Exploradas",
+    content: "Questões:\n- Como aumentar a participação da comunidade?\n- Quais estratégias funcionam melhor para reduzir o lixo?\n- Como incentivar o empreendedorismo verde?"
+  },
+  {
+    title: "Aprofundamento",
+    content: "Pesquisa:\n- Entrevistas com moradores\n- Questionários aplicados localmente\n- Dados da prefeitura sobre coleta seletiva\n\nConclusões:\n- Educação ambiental prática\n- Criação de pontos de coleta\n- Engajamento comunitário"
+  },
+  {
+    title: "Desenvolvimento",
+    content: "Dificuldades:\n- Resistência a mudanças\n- Poucos recursos\n- Tempo limitado\n\nPlanejamento:\n- Palestras e oficinas\n- Materiais informativos\n- Coleta seletiva\n\nImplementação:\n- Ações com moradores\n- Parcerias com cooperativa e agentes ambientais\n\nAjustes:\n- Simplificação de atividades\n- Redução do número de participantes"
+  },
+  {
+    title: "Resultados e Conclusões",
+    content: "Beneficiários:\n- ~50 pessoas\n\nImpactos:\n- Redução de lixo descartado inadequadamente\n- Melhora do ambiente comunitário\n- Engajamento comunitário contínuo\n\nAprendizados:\n- Educação prática é eficaz\n- Parcerias fortalecem ações"
+  },
+  {
+    title: "Mensagem Final",
+    content: "Ações extensionistas transformam a comunidade\nPromovem consciência ambiental e fortalecem o desenvolvimento social\nPossibilidade de expansão e continuidade do projeto"
+  }
+];
+
+let currentSlide = 0;
+
+const slideTitle = document.getElementById('slideTitle');
+const slideContent = document.getElementById('slideContent');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function showSlide(index) {
+  slideTitle.textContent = slides[index].title;
+  slideContent.textContent = slides[index].content;
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === slides.length - 1;
+}
+
+prevBtn.addEventListener('click', () => {
+  if(currentSlide > 0) {
+    currentSlide--;
+    showSlide(currentSlide);
+  }
+});
+
+nextBtn.addEventListener('click', () => {
+  if(currentSlide < slides.length - 1) {
+    currentSlide++;
+    showSlide(currentSlide);
+  }
+});
+
+// Inicializa o primeiro slide
+showSlide(currentSlide);
+</script>
+
+</body>
+</html>
+
+
